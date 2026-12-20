@@ -1,0 +1,36 @@
+{
+  "name": "ai-product-search",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Search in plain language with structured outputs",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "eval": "tsx evals/run.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.125",
+    "@ai-sdk/openai": "^4.0.141",
+    "@ai-sdk/provider": "^4.0.43",
+    "ai": "^7.1.15",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

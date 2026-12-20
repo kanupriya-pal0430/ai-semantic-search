@@ -1,0 +1,99 @@
+:root {
+  --accent: #8a3f1d;
+  --bg: #f5f6f4;
+  --card: #ffffff;
+  --ink: #18201c;
+  --muted: #5d6862;
+  --line: #dce1dd;
+  --danger: #b3261e;
+  --accent-ink: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #f0a178;
+    --bg: #121614;
+    --card: #1b211e;
+    --ink: #e8eeea;
+    --muted: #9aa69f;
+    --line: #2e3833;
+    --danger: #ff8a80;
+    --accent-ink: #0f1512;
+  }
+}
+* { box-sizing: border-box; }
+html { color-scheme: light dark; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+button, input, textarea { font: inherit; color: inherit; }
+h1 { font-size: 1.25rem; line-height: 1.25; margin: 0; letter-spacing: -0.01em; }
+h2 { font-size: 1rem; margin: 0; }
+p { margin: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.muted { color: var(--muted); font-size: 0.875rem; }
+.btn {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 8px;
+  padding: 8px 14px;
+  min-height: 40px;
+  cursor: pointer;
+}
+.btn:hover { border-color: var(--accent); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.btn.danger { border-color: var(--danger); color: var(--danger); }
+.field {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  padding: 9px 12px;
+  min-height: 40px;
+}
+.demo-note {
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.error { color: var(--danger); font-size: 0.9rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.chat { display: flex; flex-direction: column; height: 100dvh; max-width: 760px; margin: 0 auto; padding: 16px; gap: 12px; }
+.chat-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.messages { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 4px 2px; }
+.msg { max-width: 100%; overflow-wrap: anywhere; }
+.msg.user { align-self: flex-end; max-width: 85%; background: var(--accent); color: var(--accent-ink); border-radius: 12px 12px 2px 12px; padding: 8px 14px; white-space: pre-wrap; }
+.md > :first-child { margin-top: 0; }
+.md > :last-child { margin-bottom: 0; }
+.md p, .md ul, .md ol, .md pre { margin: 0 0 10px; }
+.md pre { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px; overflow-x: auto; }
+.md code { font: 0.875em ui-monospace, Menlo, Consolas, monospace; }
+.composer { display: flex; gap: 8px; align-items: flex-end; }
+.suggestions { display: flex; flex-wrap: wrap; gap: 8px; }
+.empty { margin: auto 0; display: grid; gap: 14px; }
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton { animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.45; } }
+}
+.skeleton { background: var(--line); border-radius: 8px; min-height: 18px; }
+
+/* This project */
+.swatch { height: 72px; border-radius: 8px; border: 1px solid var(--line); }
+.c-red { background: #c43d36; } .c-blue { background: #2f5fa8; } .c-black { background: #222526; }
+.c-white { background: #fbfbf8; } .c-green { background: #3f7a54; } .c-brown { background: #80573a; }
+.page { max-width: 1040px; margin: 0 auto; padding: 24px 16px 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-height: 36px; }
+.chip { border: 1px solid var(--accent); background: none; border-radius: 99px; padding: 5px 12px; min-height: 34px; cursor: pointer; }
+.grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); transition: opacity 0.15s; }
+.grid[aria-busy='true'] { opacity: 0.5; }
+.product { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: grid; gap: 4px; }
+.debug { border-top: 1px solid var(--line); padding-top: 12px; }
+.debug summary { cursor: pointer; }
+.debug pre { overflow-x: auto; font-size: 0.85rem; }
+.steps { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }

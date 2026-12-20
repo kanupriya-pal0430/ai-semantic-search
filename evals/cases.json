@@ -1,0 +1,17 @@
+[
+  { "query": "red shoes under 2000", "expect": { "category": "shoes", "colors": ["red"], "maxPrice": 2000 } },
+  { "query": "cheapest black bag", "expect": { "category": "bags", "colors": ["black"], "sort": "price_asc" } },
+  { "query": "watches above 2k", "expect": { "category": "watches", "minPrice": 2000 } },
+  { "query": "blue or green shirts", "expect": { "category": "shirts", "colors": ["blue", "green"] } },
+  { "query": "jackets", "expect": { "category": "jackets" } },
+  { "query": "something white", "expect": { "colors": ["white"] } },
+  { "query": "bags between 1500 and 3000", "expect": { "category": "bags", "minPrice": 1500, "maxPrice": 3000 } },
+  { "query": "sneakers for running", "expect": { "category": "shoes" } },
+  { "query": "laal joote 2000 ke andar", "expect": { "category": "shoes", "colors": ["red"], "maxPrice": 2000 } },
+  { "query": "sasti ghadi dikhao", "expect": { "category": "watches", "sort": "price_asc" } },
+  { "query": "not red, maybe blue shoes", "expect": { "category": "shoes", "colors": ["blue"] } },
+  { "query": "only black", "previous": { "category": "shoes", "maxPrice": 2000 }, "expect": { "category": "shoes", "colors": ["black"], "maxPrice": 2000 } },
+  { "query": "under 1500", "previous": { "category": "bags", "colors": ["white"] }, "expect": { "category": "bags", "colors": ["white"], "maxPrice": 1500 } },
+  { "query": "show me jackets", "previous": { "category": "shoes", "colors": ["red"], "maxPrice": 2000 }, "expect": { "category": "jackets" } },
+  { "query": "any color is fine", "previous": { "category": "shoes", "colors": ["red"] }, "expect": { "category": "shoes" } }
+]
